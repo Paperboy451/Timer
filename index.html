@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="Timer mit akustischem Signal jede Sekunde">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9201;</text></svg>">
+  <title>Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Timer</h1>
+
+    <!-- Timer Display -->
+    <div class="timer-display" id="timerDisplay">
+      <span id="minutes">00</span>:<span id="seconds">00</span>
+    </div>
+
+    <!-- Progress Slider -->
+    <div class="slider-container" id="sliderContainer">
+      <input type="range" id="progressSlider" class="progress-slider" min="0" max="100" value="100" step="0.1">
+    </div>
+
+    <!-- Time Input -->
+    <div class="input-section" id="inputSection">
+      <div class="input-group">
+        <div class="input-field">
+          <label for="inputMinutes">Minuten</label>
+          <input type="number" id="inputMinutes" min="0" max="99" value="5" inputmode="numeric">
+        </div>
+        <span class="input-separator">:</span>
+        <div class="input-field">
+          <label for="inputSeconds">Sekunden</label>
+          <input type="number" id="inputSeconds" min="0" max="59" value="0" inputmode="numeric">
+        </div>
+      </div>
+
+      <!-- Preset Buttons -->
+      <div class="presets">
+        <button class="preset-btn" data-time="60">1 Min</button>
+        <button class="preset-btn" data-time="180">3 Min</button>
+        <button class="preset-btn active" data-time="300">5 Min</button>
+        <button class="preset-btn" data-time="600">10 Min</button>
+        <button class="preset-btn" data-time="900">15 Min</button>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-start" id="btnStart">Start</button>
+      <button class="btn btn-pause hidden" id="btnPause">Pause</button>
+      <button class="btn btn-reset hidden" id="btnReset">Reset</button>
+      <button class="btn btn-alarm hidden" id="btnAlarm">Alarm Aus</button>
+    </div>
+
+    <!-- Sound Toggle -->
+    <div class="sound-toggle">
+      <button id="btnSound" class="btn-icon" title="Ton an/aus">
+        <svg id="soundOn" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <svg id="soundOff" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
